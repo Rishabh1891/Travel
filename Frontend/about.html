@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://i.ibb.co/MkvTMs7G/slazzer-preview-7x54e.png" type="image/x-icon">
+    <title>About Craftg | The soul of handmade</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    
+<header class="header">
+    <div id="menu-btn" class="fas fa-bars"></div>
+    <a data-aos="zoom-in-left" data-aos-delay="150" href="index.html" class="logo"> 
+        <img src="https://i.ibb.co/MkvTMs7G/slazzer-preview-7x54e.png" alt="Craftg Logo" style="width: 30px; height: auto; vertical-align: middle;">Craftg
+    </a>
+    <nav class="navbar">
+        <a data-aos="zoom-in-left" data-aos-delay="300" href="index.html">home</a>
+        <a data-aos="zoom-in-left" data-aos-delay="450" href="about.html">about</a>
+        <a data-aos="zoom-in-left" data-aos-delay="600" href="catalogue.html">catalogue</a>
+        <a data-aos="zoom-in-left" data-aos-delay="750" href="dailydeals.html">daily deals</a>
+        <a data-aos="zoom-in-left" data-aos-delay="900" href="customize.html">customize</a>
+        <a data-aos="zoom-in-left" data-aos-delay="1150" href="#blogs">blogs</a>
+    </nav>
+    <a data-aos="zoom-in-left" data-aos-delay="1300" href="index.html#book-form" class="btn">Login / Sign Up</a>
+</header>
+
+<section class="about-hero" id="about-hero">
+    <div class="content" data-aos="fade-up">
+        <h1>Our journey of creation</h1> <!-- Section Header -->
+        <p>At Craftg, we believe that the most beautiful things in life aren't manufactured, they are crafted. What started as a small spark of creativity has grown into a sanctuary for handmade wonders.</p>
+    </div>
+</section>
+
+<section class="team" id="team">
+    <div class="heading" data-aos="fade-up">
+        <h1>The minds behind Craftg</h1>
+    </div> <!-- Section Header -->
+
+    <div class="team-container">
+        <!-- Founder Section -->
+        <div class="member-card" data-aos="fade-right">
+            <div class="image-box">
+                <img src="https://i.ibb.co/VWHHS0h1/she.png" alt="Akanksha Shukla">
+            </div>
+            <div class="member-info">
+                <span>Founder</span>
+                <h3>Akanksha Shukla</h3>
+                <p>Akanksha breathes life into traditional arts, curating emotion through handcrafted excellence. Her vision transforms every creation into a soulful celebration of the human touch and timeless artistry.</p>
+            </div>
+        </div>
+
+        <!-- CEO Section -->
+        <div class="member-card reverse" data-aos="fade-left">
+            <div class="image-box">
+                <img src="https://i.ibb.co/LdfV1v2s/BED36544-95-E4-4-A45-92-DD-02739-BEAA96-B-1-201-a.jpg" alt="Rishabh Tripathi">
+            </div>
+            <div class="member-info">
+                <span>Chief executive officer</span>
+                <h3>Rishabh Tripathi</h3>
+                <p>An architect of digital innovation, Rishabh harmonizes ancient craft with world-class engineering. He pioneers the technology that makes luxury art accessible, ensuring a seamless journey from the artisan’s hand to your home.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard">
+    <div class="heading" data-aos="fade-up">
+        <h1>Market momentum</h1>
+        <p class="dashboard-intro">Real-time metrics reflecting the vibrant activity of our handmade marketplace.</p>
+        <div class="dashboard-date" id="current-date"></div>
+    </div>
+    <div class="box-container">
+        <div class="box" data-aos="zoom-in">
+            <h3 id="active-orders">0</h3>
+            <p>Active orders</p>
+        </div>
+        <div class="box" data-aos="zoom-in" data-aos-delay="150">
+            <h3 id="new-orders">6</h3>
+            <p>New orders</p>
+        </div>
+        <div class="box" data-aos="zoom-in" data-aos-delay="300">
+            <h3 id="fulfilled-orders">17</h3>
+            <p>Orders fulfilled</p>
+        </div>
+    </div>
+    <div class="chart-container" data-aos="fade-up" data-aos-delay="450">
+        <div id="custom-order-legend" class="custom-chart-legend"></div>
+        <canvas id="orderChart"></canvas>
+    </div>
+</section>
+
+<section class="vision-mission" id="vision-mission">
+    <div class="heading" data-aos="fade-up">
+        <h1>Our guiding principles</h1> <!-- Section Header -->
+    </div>
+    <div class="box-container">
+        <div class="box" data-aos="zoom-in">
+            <i class="fas fa-eye"></i>
+            <h3>Our vision</h3>
+            <p>To become the global heartbeat of artisanal craftsmanship, where every product connects a creator's heart to a customer's home.</p>
+        </div>
+        <div class="box" data-aos="zoom-in" data-aos-delay="200">
+            <i class="fas fa-bullseye"></i>
+            <h3>Our mission</h3>
+            <p>Empowering local artisans while delivering personalized, high-quality handmade wonders that celebrate life's special moments.</p>
+        </div>
+    </div>
+</section>
+
+<section class="quality-commitment" id="quality-commitment">
+    <div class="heading" data-aos="fade-up"> 
+        <h1>Crafted with passion, built to last</h1> <!-- Section Header -->
+    </div>
+    <div class="content" data-aos="fade-up" data-aos-delay="150"> 
+        <p>Every Craftg product is a testament to meticulous craftsmanship and unwavering quality. From the selection of raw materials to the final delicate touches, we ensure each item meets our stringent standards of excellence, promising you not just a product, but a piece of art that endures.</p>
+        <div class="features">
+            <div class="feature-item" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fas fa-gem"></i>
+                <h3>Hand-Selected Materials</h3>
+            </div>
+            <div class="feature-item" data-aos="zoom-in" data-aos-delay="450">
+                <i class="fas fa-tools"></i>
+                <h3>Artisanal Techniques</h3>
+            </div>
+            <div class="feature-item" data-aos="zoom-in" data-aos-delay="600">
+                <i class="fas fa-check-circle"></i> 
+                <h3>Rigorous Quality Checks</h3>
+            </div>
+            <div class="feature-item" data-aos="zoom-in" data-aos-delay="750">
+                <i class="fas fa-leaf"></i>
+                <h3>Sustainable Practices</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="services" id="bespoke-partnerships">
+    <div class="heading" data-aos="fade-up">
+        <span>Covering every single inch</span>
+        <h1>Our premium services</h1> <!-- Section Header -->
+    </div>
+    <div class="box-container">
+        <div class="box" data-aos="zoom-in-up" data-aos-delay="150">
+            <i class="bi bi-house-heart"></i>
+            <h3>Home decor bulk</h3>
+            <p>Shifted to new rented house or want to decorate your room? We provide the best product according to your room preferences.</p>
+        </div>
+
+        <div class="box" data-aos="zoom-in-up" data-aos-delay="300">
+            <i class="bi bi-briefcase"></i>
+            <h3>Corporate office decor</h3>
+            <p>Aesthetic setups increase productivity. Get the best items for desktop, laptops, meeting rooms, etc., to cheer your workspace.</p>
+        </div>
+
+        <div class="box" data-aos="zoom-in-up" data-aos-delay="450">
+            <i class="bi bi-building-check"></i>
+            <h3>For your car</h3>
+            <p>Make your every trip special. Accelerate your driving experience with our premium car accessories and stylish goodies.</p>
+        </div>
+    </div>
+</section>
+
+<section class="services" id="kraftzy-reach"> <!-- Reusing .services for styling consistency -->
+    <div class="heading" data-aos="fade-up"> 
+        <h1>Delivering handmade joy, nationwide</h1> <!-- Section Header -->
+    </div>
+    <div class="box-container">
+        <div class="box" data-aos="zoom-in-up" data-aos-delay="150">
+            <i class="fas fa-truck"></i>
+            <h3>Fast & Secure Delivery</h3>
+            <p>Your handmade treasures reach you swiftly and safely, every time.</p>
+        </div>
+        <div class="box" data-aos="zoom-in-up" data-aos-delay="300">
+            <i class="fas fa-map-marked-alt"></i>
+            <h3>Pan-India Presence</h3>
+            <p>Bringing the magic of handmade to every corner of the nation.</p>
+        </div>
+        <div class="box" data-aos="zoom-in-up" data-aos-delay="450">
+            <i class="fas fa-box-open"></i>
+            <h3>Careful Packaging</h3>
+            <p>Each item is packed with utmost care to ensure its pristine arrival.</p>
+        </div>
+    </div>
+</section>
+
+<section class="footer">
+    <div class="box-container">
+        <div class="box" data-aos="fade-up" data-aos-delay="150">
+            <a href="#" class="logo"> <i class="fas fa-paper-plane"></i>Craftg</a>
+            <p>Creating creative arts for you, your living, your stuffs, and more.</p>
+            <div class="share">
+                <a href="#" class="fab fa-facebook-f"></a>
+                <a href="#" class="fab fa-twitter"></a>
+                <a href="#" class="fab fa-instagram"></a>
+                <a href="#" class="fab fa-linkedin"></a>
+            </div>
+        </div>
+
+        <div class="box" data-aos="fade-up" data-aos-delay="300">
+            <h3>Quick links</h3>
+            <a href="index.html#home" class="links"> <i class="fas fa-arrow-right"></i> home </a>
+            <a href="about.html" class="links"> <i class="fas fa-arrow-right"></i> about </a>
+            <a href="catalogue.html" class="links"> <i class="fas fa-arrow-right"></i> catalogue</a>
+            <a href="dailydeals.html" class="links"> <i class="fas fa-arrow-right"></i> daily deals</a>
+            <a href="customize.html" class="links"> <i class="fas fa-arrow-right"></i> customize</a>
+            <a href="index.html#blogs" class="links"> <i class="fas fa-arrow-right"></i> blogs </a>
+        </div>
+
+        <div class="box" data-aos="fade-up" data-aos-delay="450">
+            <h3>contact info</h3>
+            <p> <i class="fas fa-map"></i> New Delhi, India. </p>
+            <p> <i class="fas fa-phone"></i> +91 87560 - 12609 </p>
+            <p> <i class="fas fa-envelope"></i> support@Craftg.com </p>
+            <p> <i class="fas fa-clock"></i> 7:00pm - 12:00am </p>
+        </div>
+
+        <div class="box" data-aos="fade-up" data-aos-delay="600">
+            <h3>Custom requests</h3>
+            <p>Have a unique idea? We make it real.</p>
+            <a href="index.html#book-form" class="btn">Submit Idea</a>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 400,
+        offset: 0,
+    });
+</script>
+</body>
+</html>

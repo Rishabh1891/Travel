@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Craftg | Login & Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"> 
+  <link rel="icon" href="https://i.ibb.co/MkvTMs7G/slazzer-preview-7x54e.png" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #c8a96e;
+      --brand-dark: #a88744;
+      --brand-light: #f0ddb0;
+      --bg: #0d0d0d;
+      --bg2: #141414;
+      --bg3: #1c1c1c;
+      --surface: #1e1e1e;
+      --surface2: #252525;
+      --border: rgba(255,255,255,0.08);
+      --border2: rgba(200,169,110,0.3);
+      --text: #f0ede6;
+      --text2: #a09a8e;
+      --text3: #6b6560;
+      --danger: #e05252;
+      --success: #52c07a;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* ── Background orbs ── */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0.25;
+    }
+    .orb1 { width: 500px; height: 500px; background: #c8a96e; top: -100px; left: -150px; }
+    .orb2 { width: 400px; height: 400px; background: #5a3e1b; bottom: -80px; right: -100px; }
+    .orb3 { width: 300px; height: 300px; background: #c8a96e; top: 50%; right: 30%; opacity: 0.1; }
+
+    /* ── Particles ── */
+    #particles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .particle {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: var(--brand);
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatUp var(--dur) linear infinite;
+      animation-delay: var(--delay);
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(-20px) scale(1.5); opacity: 0; }
+    }
+
+    /* ── Main container ── */
+    .container {
+      display: flex;
+      width: min(1100px, 96vw);
+      min-height: 620px;
+      background: var(--bg2);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 40px 120px rgba(0,0,0,0.6);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Brand Panel ── */
+    .brand-panel {
+      flex: 0 0 420px;
+      background: linear-gradient(145deg, #1a1208 0%, #0d0d0d 60%, #1a1208 100%);
+      border-right: 1px solid var(--border);
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s ease;
+    }
+    .brand-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 20% 30%, rgba(200,169,110,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      font-size: 28px;
+      color: var(--brand);
+      animation: spin 8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      letter-spacing: 2px;
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    .brand-tagline { margin-top: 48px; }
+    .brand-headline {
+      font-family: 'DM Serif Display', serif;
+      font-size: 42px;
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .brand-headline em { color: var(--brand); font-style: italic; }
+    .brand-sub {
+      margin-top: 16px;
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .brand-stats {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 40px;
+      padding: 20px;
+      background: rgba(200,169,110,0.06);
+      border: 1px solid var(--border2);
+      border-radius: var(--radius);
+    }
+    .stat { display: flex; flex-direction: column; gap: 2px; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--brand); letter-spacing: 1px; }
+    .stat-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; }
+    .stat-divider { width: 1px; height: 36px; background: var(--border); }
+
+    .brand-switch-prompt { margin-top: 32px; }
+    .brand-switch-prompt p { font-size: 13px; color: var(--text2); margin-bottom: 10px; }
+    .brand-btn {
+      background: transparent;
+      border: 1px solid var(--brand);
+      color: var(--brand);
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .brand-btn:hover { background: var(--brand); color: #000; }
+
+    /* Floating cards */
+    .brand-visual { position: absolute; right: 20px; bottom: 120px; display: flex; flex-direction: column; gap: 10px; }
+    .floating-card {
+      display: flex;
+      align-items: center;
+      gap: 8px; 
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--text2);
+      animation: float 3s ease-in-out infinite;
+    }
+    .card1 { animation-delay: 0s; }
+    .card2 { animation-delay: 1s; }
+    .card3 { animation-delay: 2s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .card-emoji { font-size: 16px; }
+
+    /* ── Form Panel ── */
+    .form-panel {
+      flex: 1;
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    /* Tab toggle */
+    .tab-toggle {
+      display: flex;
+      background: var(--bg3);
+      border-radius: 100px;
+      padding: 4px;
+      width: fit-content;
+      position: relative;
+      margin-bottom: 32px;
+    }
+    .tab-btn {
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      border: none;
+      color: var(--text2);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 28px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .tab-btn.active { color: #000; }
+    .tab-slider {
+      position: absolute;
+      top: 4px; left: 4px;
+      height: calc(100% - 8px);
+      width: calc(50% - 4px);
+      background: var(--brand);
+      border-radius: 100px;
+      transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+    }
+    .tab-slider.on-signup { transform: translateX(100%); }
+
+    /* Auth forms */
+    .auth-form { display: none; flex-direction: column; flex: 1; }
+    .auth-form.active { display: flex; }
+
+    .form-header { margin-bottom: 28px; }
+    .form-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 40px;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .form-title em { color: var(--brand); font-style: italic; }
+    .form-subtitle { font-size: 14px; color: var(--text2); margin-top: 8px; }
+
+    /* Social buttons */
+    .social-row { display: flex; gap: 12px; margin-bottom: 20px; }
+    .social-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .social-btn:hover { border-color: var(--brand); background: rgba(200,169,110,0.06); }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text3);
+      margin-bottom: 20px; 
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* Field groups */
+    .field-group { display: flex; flex-direction: column; gap: 14px; }
+    .field-row { display: flex; gap: 12px; }
+    .field-row .field { flex: 1; }
+
+    .field {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .field label {
+      font-size: 12px;
+      color: var(--text2);
+      margin-bottom: 6px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      width: 100%;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(200,169,110,0.12);
+    }
+    .field input.error,
+    .field select.error,
+    .field textarea.error { border-color: var(--danger); }
+    .field input.valid,
+    .field select.valid,
+    .field textarea.valid { border-color: var(--success); }
+    .field select { appearance: none; cursor: pointer; }
+    .field textarea { resize: vertical; min-height: 70px; }
+    .field .field-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      color: var(--text3);
+      pointer-events: none;
+    }
+    .field .field-icon.toggle-pw { pointer-events: all; cursor: pointer; }
+    .field .field-icon.addr-icon { top: 38px; transform: none; }
+    .field-msg {
+      font-size: 11px;
+      margin-top: 4px;
+      min-height: 14px;
+      color: var(--danger);
+    }
+    .field-msg.ok { color: var(--success); }
+
+    /* Phone field */
+    .phone-field { position: relative; }
+    .phone-field .phone-wrap {
+      display: flex;
+      gap: 8px;
+    }
+    .phone-field .phone-code {
+      width: 110px;
+      flex-shrink: 0;
+    }
+    .phone-field input[type="tel"] { flex: 1; }
+
+    /* Form extras */
+    .form-extras {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text2);
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 16px; height: 16px;
+      accent-color: var(--brand);
+      cursor: pointer;
+    }
+    .checkbox-label a { color: var(--brand); text-decoration: none; }
+    .checkbox-label a:hover { text-decoration: underline; }
+    .forgot-link {
+      font-size: 13px;
+      color: var(--brand);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .forgot-link:hover { opacity: 0.7; }
+
+    /* Submit button */
+    .submit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      background: var(--brand);
+      border: none;
+      border-radius: var(--radius-sm);
+      color: #000;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .submit-btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
+    .submit-btn:active { transform: translateY(0); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-loader { animation: spin 1s linear infinite; display: inline-block; }
+    .btn-loader.hidden { display: none; }
+    .btn-arrow { font-size: 18px; }
+
+    .switch-link {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text2);
+    }
+    .switch-link a { color: var(--brand); text-decoration: none; font-weight: 500; }
+
+    /* ── Progress steps ── */
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 24px;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: default;
+    }
+    .step span {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text3);
+      transition: all 0.3s;
+    }
+    .step label { font-size: 12px; color: var(--text3); transition: color 0.3s; }
+    .step.active span { background: var(--brand); border-color: var(--brand); color: #000; }
+    .step.active label { color: var(--brand); }
+    .step.done span { background: var(--success); border-color: var(--success); color: #fff; }
+    .step.done label { color: var(--success); }
+    .step-line { flex: 1; height: 1px; background: var(--border); margin: 0 8px; }
+
+    /* Form steps */
+    .form-step { display: none; flex-direction: column; gap: 14px; }
+    .form-step.active { display: flex; }
+
+    /* Next / Back buttons */
+    .next-btn, .back-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .next-btn {
+      background: var(--brand);
+      border: none;
+      color: #000;
+      flex: 1;
+    }
+    .next-btn:hover { background: var(--brand-dark); }
+    .back-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text2);
+      padding: 12px 18px;
+    }
+    .back-btn:hover { border-color: var(--brand); color: var(--brand); }
+    .btn-row { display: flex; gap: 10px; margin-top: 4px; }
+
+    /* Strength meter */
+    .strength-meter { margin-top: -4px; }
+    .strength-bar {
+      height: 4px;
+      background: var(--bg3);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 2px;
+      transition: width 0.4s, background 0.4s;
+    }
+    .strength-label { font-size: 11px; color: var(--text3); margin-top: 4px; display: block; }
+
+    /* Preference chips */
+    .pref-section { margin-top: 4px; }
+    .pref-title { font-size: 12px; color: var(--text2); margin-bottom: 10px; font-weight: 500; }
+    .pref-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 6px 14px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 12px;
+      color: var(--text2);
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .chip.selected {
+      background: rgba(200,169,110,0.15);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+      z-index: 9999;
+      transition: transform 0.4s cubic-bezier(.34,1.56,.64,1), opacity 0.4s;
+      opacity: 0;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast-icon { font-size: 16px; }
+
+    /* ── Success Overlay ── */
+    .success-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+      backdrop-filter: blur(8px);
+    }
+    .success-overlay.show { opacity: 1; pointer-events: all; }
+    .success-box {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 20px;
+      padding: 48px 40px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      transform: scale(0.8);
+      transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+    }
+    .success-overlay.show .success-box { transform: scale(1); }
+    .success-anim {
+      font-size: 56px;
+      color: var(--brand);
+      margin-bottom: 20px;
+      animation: sparkle 1.5s ease-in-out infinite;
+    }
+    @keyframes sparkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.2) rotate(180deg); opacity: 0.7; }
+    }
+    .success-box h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 32px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .success-box p {
+      font-size: 15px;
+      color: var(--text2);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .success-box button {
+      background: var(--brand);
+      border: none;
+      border-radius: var(--radius-sm);
+      color: #000;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 32px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .success-box button:hover { background: var(--brand-dark); transform: translateY(-1px); }
+
+    /* ── Forgot password modal ── */
+    .forgot-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9990;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      backdrop-filter: blur(6px);
+    }
+    .forgot-modal.show { opacity: 1; pointer-events: all; }
+    .forgot-box {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      width: min(380px, 90vw);
+      transform: translateY(20px);
+      transition: transform 0.35s;
+    }
+    .forgot-modal.show .forgot-box { transform: translateY(0); }
+    .forgot-box h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    .forgot-box p { font-size: 13px; color: var(--text2); margin-bottom: 20px; }
+    .forgot-close {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: none;
+      border: none;
+      color: var(--text2);
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .forgot-box .field { margin-bottom: 16px; }
+    .forgot-actions { display: flex; gap: 10px; margin-top: 4px; }
+    .btn-cancel {
+      flex: 1; padding: 11px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text2);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-cancel:hover { border-color: var(--brand); color: var(--brand); }
+    .btn-send {
+      flex: 2; padding: 11px;
+      background: var(--brand);
+      border: none;
+      border-radius: var(--radius-sm);
+      color: #000;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-send:hover { background: var(--brand-dark); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .brand-panel { display: none; }
+      .form-panel { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-orb orb1"></div>
+<div class="bg-orb orb2"></div>
+<div class="bg-orb orb3"></div>
+<div class="particles" id="particles"></div>
+
+<div class="container" id="mainContainer">
+
+  <div class="brand-panel" id="brandPanel">
+    <div>
+      <div class="brand-logo">
+        <span class="logo-icon">✦</span>
+        <a href="index.html" class="logo-text">Craftg</a>
+      </div>
+      <div class="brand-tagline">
+        <h2 class="brand-headline">Creative for <em>You,</em><br>Creating for <em>You</em>.</h2>
+        <p class="brand-sub">Join 1750+ shoppers discovering curated handmade arts, jewellery and decoration items — all in one place.</p>
+      </div> 
+      <div class="brand-stats">
+        <div class="stat"><span class="stat-num">1750+</span><span class="stat-label">Happy Shoppers</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">1K+</span><span class="stat-label">Products</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">93%</span><span class="stat-label">Satisfaction</span></div>
+      </div>
+      <div class="brand-switch-prompt" style="margin-top:32px;"> 
+        <p id="brandSwitchText">Already a member?</p>
+        <button class="brand-btn" id="brandSwitchBtn" onclick="brandSwitch()">Sign In →</button>
+      </div>
+    </div>
+    <div class="brand-visual">
+      <div class="floating-card card1"><span class="card-emoji">🛍️</span><span>New arrivals</span></div>
+      <div class="floating-card card2"><span class="card-emoji">⚡</span><span>Flash Sale 40% OFF</span></div>
+      <div class="floating-card card3"><span class="card-emoji">🎁</span><span>Free Delivery</span></div>
+    </div>
+  </div>
+
+  <div class="form-panel" id="formPanel">
+
+    <div class="tab-toggle">
+      <button class="tab-btn active" id="loginTab" onclick="switchMode('login')">Login</button> 
+      <button class="tab-btn" id="signupTab" onclick="switchMode('signup')">Sign up</button>
+      <div class="tab-slider" id="tabSlider"></div>
+    </div>
+
+    <form class="auth-form active" id="loginForm" novalidate onsubmit="submitLogin(event)">
+      <div class="form-header"> 
+        <h1 class="form-title">Welcome<br><em>Back</em></h1>
+        <p class="form-subtitle">Sign in to continue your shopping journey</p>
+      </div>
+
+      <div class="social-row">
+        <button type="button" class="social-btn" onclick="socialLogin('Google')">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          Google
+        </button>
+        <button type="button" class="social-btn" onclick="socialLogin('Facebook')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          Facebook
+        </button>
+      </div>
+
+      <div class="divider"><span>or continue with email</span></div>
+
+      <div class="field-group"> 
+        <div class="field"> 
+          <label for="loginEmail">Email address *</label>
+          <input type="email" id="loginEmail" name="email" autocomplete="email" required placeholder="you@example.com"/>
+          <span class="field-msg" id="loginEmailMsg"></span>
+        </div> 
+        <div class="field">
+          <label for="loginPassword">Password *</label>
+          <input type="password" id="loginPassword" name="password" required placeholder="••••••••" minlength="6"/>
+          <span class="field-icon toggle-pw" onclick="togglePassword('loginPassword', this)" title="Show/Hide">👁</span>
+          <span class="field-msg" id="loginPasswordMsg"></span>
+        </div>
+      </div>
+
+      <div class="form-extras">
+        <label class="checkbox-label">
+          <input type="checkbox" id="rememberMe"/> Remember me 
+        </label>
+        <a href="#" class="forgot-link" onclick="showToast('Password reset is currently unavailable.', '⚠️')">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="submit-btn" id="loginSubmit"> 
+        <span class="btn-text">Sign In</span>
+        <span class="btn-loader hidden" id="loginLoader">⟳</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <p class="switch-link">New here? <a href="#" onclick="switchMode('signup'); return false;">Create an account</a></p>
+    </form>
+
+    <form class="auth-form" id="signupForm" novalidate onsubmit="submitSignup(event)">
+      <div class="form-header"> 
+        <h1 class="form-title">Create<br><em>Account</em></h1>
+        <p class="form-subtitle">Join Bloomeras and unlock a world of shopping</p>
+      </div>
+
+      <div class="progress-steps">
+        <div class="step active" id="prog1"><span id="prog1-num">1</span><label>Personal</label></div>
+        <div class="step-line"></div>
+        <div class="step" id="prog2"><span id="prog2-num">2</span><label>Contact</label></div> 
+        <div class="step-line"></div>
+        <div class="step" id="prog3"><span id="prog3-num">3</span><label>Security</label></div> 
+      </div>
+
+      <div class="form-step active" id="step1"> 
+        <div class="field-row">
+          <div class="field">
+            <label for="firstName">First name *</label>
+            <input type="text" id="firstName" name="firstName" required placeholder="Jane"/>
+            <span class="field-msg" id="firstNameMsg"></span>
+          </div>
+          <div class="field">
+            <label for="lastName">Last name *</label>
+            <input type="text" id="lastName" name="lastName" required placeholder="Doe"/>
+            <span class="field-msg" id="lastNameMsg"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="displayName">Username / display name *</label>
+          <input type="text" id="displayName" name="displayName" required placeholder="@janedoe"/>
+          <span class="field-msg" id="displayNameMsg"></span>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender">
+              <option value="" disabled selected>Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dob">Date of birth</label>
+            <input type="date" id="dob" name="dob"/>
+          </div>
+        </div>
+        <button type="button" class="next-btn" onclick="nextStep(1)">Next: contact info <span>→</span></button>
+      </div>
+
+      <div class="form-step" id="step2"> 
+        <div class="field"> 
+          <label for="signupEmail">Email address *</label>
+          <input type="email" id="signupEmail" name="email" required placeholder="you@example.com"/>
+          <span class="field-msg" id="signupEmailMsg"></span>
+        </div>
+        <div class="field">
+          <label for="phone">Mobile Number *</label>
+          <div class="phone-wrap">
+            <select id="phoneCode" class="phone-code" style="width:115px;flex-shrink:0;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);padding:11px 8px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;">
+              <option value="+91">🇮🇳 +91</option>
+              <option value="+1">🇺🇸 +1</option>
+              <option value="+44">🇬🇧 +44</option>
+              <option value="+971">🇦🇪 +971</option>
+              <option value="+61">🇦🇺 +61</option>
+            </select>
+            <input type="tel" id="phone" name="phone" required placeholder="9876543210" pattern="[0-9]{10}" style="flex:1;"/>
+          </div>
+          <span class="field-msg" id="phoneMsg"></span>
+        </div>
+        <div class="field">
+          <label for="address">Delivery address *</label>
+          <textarea id="address" name="address" required placeholder="House/Flat no., Street, Area..." rows="2"></textarea>
+          <span class="field-msg" id="addressMsg"></span>
+        </div>
+        <div class="field-row">
+          <div class="field"> 
+            <label for="city">City *</label>
+            <input type="text" id="city" name="city" required placeholder="New Delhi"/>
+            <span class="field-msg" id="cityMsg"></span>
+          </div>
+          <div class="field">
+            <label for="pincode">PIN Code *</label>
+            <input type="text" id="pincode" name="pincode" required placeholder="110001" pattern="[0-9]{6}" maxlength="6"/>
+            <span class="field-msg" id="pincodeMsg"></span>
+          </div>
+        </div>
+        <div class="field"> 
+          <label for="state">State *</label>
+          <select id="state" name="state" required>
+            <option value="" disabled selected>Select state</option>
+            <option>Delhi</option><option>Maharashtra</option><option>Karnataka</option>
+            <option>Tamil Nadu</option><option>Uttar Pradesh</option><option>Gujarat</option>
+            <option>West Bengal</option><option>Rajasthan</option><option>Other</option>
+          </select>
+          <span class="field-msg" id="stateMsg"></span>
+        </div>
+        <div class="btn-row"> 
+          <button type="button" class="back-btn" onclick="prevStep(2)">← Back</button>
+          <button type="button" class="next-btn" onclick="nextStep(2)">Next: security <span>→</span></button>
+        </div>
+      </div>
+
+      <div class="form-step" id="step3"> 
+        <div class="field">
+          <label for="signupPassword">Create Password *</label>
+          <input type="password" id="signupPassword" name="password" required placeholder="Min 8 characters" minlength="8" oninput="checkStrength(this.value)"/>
+          <span class="field-icon toggle-pw" onclick="togglePassword('signupPassword', this)" title="Show/Hide">👁</span>
+          <span class="field-msg" id="signupPasswordMsg"></span>
+        </div>
+
+        <div class="strength-meter">
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+          <span class="strength-label" id="strengthLabel">Strength: —</span>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm password *</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Repeat password"/>
+          <span class="field-icon toggle-pw" onclick="togglePassword('confirmPassword', this)" title="Show/Hide">👁</span>
+          <span class="field-msg" id="confirmPasswordMsg"></span>
+        </div>
+
+        <div class="field">
+          <label for="securityQ">Security Question</label>
+          <select id="securityQ" name="securityQ">
+            <option value="" disabled selected>Choose a question</option>
+            <option>What is your mother's maiden name?</option>
+            <option>What was the name of your first pet?</option>
+            <option>What city were you born in?</option>
+            <option>What is your favourite movie?</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="securityAns">Security answer</label>
+          <input type="text" id="securityAns" name="securityAns" placeholder="Your answer"/>
+        </div>
+
+        <div class="pref-section">
+          <p class="pref-title">Shopping Preferences (optional)</p>
+          <div class="pref-chips" id="prefChips">
+            <span class="chip" onclick="toggleChip(this)">👗 Fashion</span>
+            <span class="chip" onclick="toggleChip(this)"> Electronics</span> 
+            <span class="chip" onclick="toggleChip(this)">🏠 Home & living</span>
+            <span class="chip" onclick="toggleChip(this)"> Beauty</span>
+            <span class="chip" onclick="toggleChip(this)">🏋️ Sports</span>
+            <span class="chip" onclick="toggleChip(this)">📚 Books</span>
+          </div>
+        </div> 
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="terms" required/>
+          I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> *
+        </label>
+        <span class="field-msg" id="termsMsg"></span>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="newsletter"/>
+          Send me exclusive deals &amp; offers 🎉
+        </label>
+
+        <div class="btn-row">
+          <button type="button" class="back-btn" onclick="prevStep(3)">← Back</button> 
+          <button type="submit" class="submit-btn" id="signupSubmit" style="flex:2;">
+            <span class="btn-text">Create My Account</span>
+            <span class="btn-loader hidden" id="signupLoader">⟳</span>
+            <span class="btn-arrow">✦</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="switch-link">Already a member? <a href="#" onclick="switchMode('login'); return false;">Sign in here</a></p>
+    </form> 
+
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✓</span>
+  <span class="toast-msg" id="toastMsg">Success!</span> 
+</div>
+
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-anim">✦</div>
+    <h2 id="successTitle">Welcome to Craftg!</h2>
+    <p id="successMsg">Your account has been created. Happy Shopping! 🛍️</p>
+    <button onclick="closeSuccess()">Start shopping →</button>
+  </div>
+</div>
+
+<script>
+  /* ── Particles ── */
+  (function() {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = `left:${Math.random()*100}%;--dur:${6+Math.random()*10}s;--delay:${Math.random()*8}s;width:${1+Math.random()*3}px;height:${1+Math.random()*3}px;`;
+      container.appendChild(p);
+    }
+  })();
+
+  /* ── Mode switching ── */
+  let currentMode = 'login';
+
+  function switchMode(mode) {
+    currentMode = mode;
+    const loginTab = document.getElementById('loginTab');
+    const signupTab = document.getElementById('signupTab');
+    const slider = document.getElementById('tabSlider');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const brandSwitchText = document.getElementById('brandSwitchText');
+    const brandSwitchBtn = document.getElementById('brandSwitchBtn');
+
+    if (mode === 'login') {
+      loginTab.classList.add('active');
+      signupTab.classList.remove('active');
+      slider.classList.remove('on-signup');
+      loginForm.classList.add('active');
+      signupForm.classList.remove('active');
+      brandSwitchText.textContent = 'New to Craftg?';
+      brandSwitchBtn.textContent = 'Sign Up →';
+    } else {
+      signupTab.classList.add('active');
+      loginTab.classList.remove('active');
+      slider.classList.add('on-signup');
+      signupForm.classList.add('active');
+      loginForm.classList.remove('active');
+      brandSwitchText.textContent = 'Already a member?';
+      brandSwitchBtn.textContent = 'Sign In →';
+      resetSignupSteps();
+    }
+  }
+
+  function brandSwitch() {
+    switchMode(currentMode === 'login' ? 'signup' : 'login');
+  }
+
+  /* ── Step management ── */
+  let currentStep = 1;
+
+  function resetSignupSteps() {
+    currentStep = 1;
+    [1,2,3].forEach(s => {
+      document.getElementById('step'+s).classList.remove('active');
+      const p = document.getElementById('prog'+s);
+      p.classList.remove('active','done');
+      document.getElementById('prog'+s+'-num').textContent = s;
+    });
+    document.getElementById('step1').classList.add('active');
+    document.getElementById('prog1').classList.add('active');
+  }
+
+  function setStep(n) {
+    [1,2,3].forEach(s => {
+      document.getElementById('step'+s).classList.remove('active');
+      const p = document.getElementById('prog'+s);
+      p.classList.remove('active','done');
+      const num = document.getElementById('prog'+s+'-num');
+      if (s < n) {
+        p.classList.add('done');
+        num.textContent = '✓';
+      } else if (s === n) {
+        p.classList.add('active');
+        num.textContent = s;
+      } else {
+        num.textContent = s;
+      }
+    });
+    document.getElementById('step'+n).classList.add('active');
+    currentStep = n;
+  }
+
+  function nextStep(from) {
+    if (from === 1 && !validateStep1()) return;
+    if (from === 2 && !validateStep2()) return;
+    setStep(from + 1);
+  }
+
+  function prevStep(from) {
+    setStep(from - 1);
+  }
+
+  /* ── Validation helpers ── */
+  function setMsg(id, msg, isOk) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'field-msg' + (isOk ? ' ok' : '');
+  }
+
+  function setInputState(id, valid) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('error', !valid);
+    el.classList.toggle('valid', valid);
+  }
+
+  /* ── Validation rule flags ── */
+  function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+  function isValidPhone(p) { return /^[0-9]{10}$/.test(p); }
+  function isValidPin(p) { return /^[0-9]{6}$/.test(p); }
+
+  function validateStep1() {
+    let ok = true;
+    const fn = document.getElementById('firstName').value.trim();
+    if (!fn) { setMsg('firstNameMsg','First name is required'); setInputState('firstName',false); ok=false; }
+    else { setMsg('firstNameMsg','✓ Looks good','ok'); setInputState('firstName',true); }
+
+    const ln = document.getElementById('lastName').value.trim();
+    if (!ln) { setMsg('lastNameMsg','Last name is required'); setInputState('lastName',false); ok=false; }
+    else { setMsg('lastNameMsg','✓ Looks good',true); setInputState('lastName',true); }
+
+    const dn = document.getElementById('displayName').value.trim();
+    if (!dn) { setMsg('displayNameMsg','Username is required'); setInputState('displayName',false); ok=false; }
+    else if (dn.length < 3) { setMsg('displayNameMsg','Min 3 characters'); setInputState('displayName',false); ok=false; }
+    else { setMsg('displayNameMsg','✓ Username available',true); setInputState('displayName',true); }
+
+    return ok;
+  }
+
+  function validateStep2() {
+    let ok = true;
+    const em = document.getElementById('signupEmail').value.trim();
+    if (!em) { setMsg('signupEmailMsg','Email is required'); setInputState('signupEmail',false); ok=false; }
+    else if (!isValidEmail(em)) { setMsg('signupEmailMsg','Enter a valid email'); setInputState('signupEmail',false); ok=false; }
+    else { setMsg('signupEmailMsg','✓ Valid email',true); setInputState('signupEmail',true); }
+
+    const ph = document.getElementById('phone').value.trim();
+    if (!ph) { setMsg('phoneMsg','Phone is required'); setInputState('phone',false); ok=false; }
+    else if (!isValidPhone(ph)) { setMsg('phoneMsg','Enter 10-digit mobile number'); setInputState('phone',false); ok=false; }
+    else { setMsg('phoneMsg','✓ Valid number',true); setInputState('phone',true); }
+
+    const addr = document.getElementById('address').value.trim();
+    if (!addr) { setMsg('addressMsg','Address is required'); setInputState('address',false); ok=false; }
+    else { setMsg('addressMsg','',true); setInputState('address',true); }
+
+    const city = document.getElementById('city').value.trim();
+    if (!city) { setMsg('cityMsg','City is required'); setInputState('city',false); ok=false; }
+    else { setMsg('cityMsg','',true); setInputState('city',true); }
+
+    const pin = document.getElementById('pincode').value.trim();
+    if (!pin) { setMsg('pincodeMsg','PIN code is required'); setInputState('pincode',false); ok=false; }
+    else if (!isValidPin(pin)) { setMsg('pincodeMsg','Enter 6-digit PIN code'); setInputState('pincode',false); ok=false; }
+    else { setMsg('pincodeMsg','',true); setInputState('pincode',true); }
+
+    const state = document.getElementById('state').value;
+    if (!state) { setMsg('stateMsg','Please select a state'); setInputState('state',false); ok=false; }
+    else { setMsg('stateMsg','',true); setInputState('state',true); }
+
+    return ok;
+  }
+
+  function validateStep3() {
+    let ok = true;
+    const pw = document.getElementById('signupPassword').value;
+    if (!pw) { setMsg('signupPasswordMsg','Password is required'); setInputState('signupPassword',false); ok=false; }
+    else if (pw.length < 8) { setMsg('signupPasswordMsg','Min 8 characters'); setInputState('signupPassword',false); ok=false; }
+    else { setMsg('signupPasswordMsg','✓ Strong password',true); setInputState('signupPassword',true); }
+
+    const cp = document.getElementById('confirmPassword').value;
+    if (!cp) { setMsg('confirmPasswordMsg','Please confirm your password'); setInputState('confirmPassword',false); ok=false; }
+    else if (cp !== pw) { setMsg('confirmPasswordMsg','Passwords do not match'); setInputState('confirmPassword',false); ok=false; }
+    else { setMsg('confirmPasswordMsg','✓ Passwords match',true); setInputState('confirmPassword',true); }
+
+    const terms = document.getElementById('terms').checked;
+    if (!terms) { setMsg('termsMsg','You must agree to the terms'); ok=false; }
+    else { setMsg('termsMsg',''); }
+
+    return ok;
+  }
+
+  /* ── Password strength ── */
+  function checkStrength(val) {
+    const fill = document.getElementById('strengthFill');
+    const label = document.getElementById('strengthLabel');
+    if (!val) { fill.style.width='0%'; label.textContent='Strength: —'; return; }
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+    const levels = ['','Weak','Fair','Good','Strong'];
+    const colors = ['','#e05252','#e09a52','#e0c852','#52c07a'];
+    const widths = ['0%','25%','50%','75%','100%'];
+    fill.style.width = widths[score] || '0%';
+    fill.style.background = colors[score] || 'transparent';
+    label.textContent = score ? 'Strength: ' + levels[score] : 'Strength: —';
+  }
+
+  /* ── Toggle password visibility ── */
+  function togglePassword(id, btn) {
+    const input = document.getElementById(id);
+    if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; }
+    else { input.type = 'password'; btn.textContent = '👁'; }
+  }
+
+  /* ── Preference chips ── */
+  function toggleChip(el) { el.classList.toggle('selected'); }
+
+  /* ── Toast ── */
+  let toastTimer;
+  function showToast(msg, icon, duration) {
+    icon = icon || '✓';
+    duration = duration || 3000;
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    document.getElementById('toastIcon').textContent = icon;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), duration);
+  }
+
+  /* ── Success overlay ── */
+  function showSuccess(title, msg) {
+    document.getElementById('successTitle').textContent = title;
+    document.getElementById('successMsg').textContent = msg;
+    document.getElementById('successOverlay').classList.add('show');
+  }
+
+  function closeSuccess() {
+    document.getElementById('successOverlay').classList.remove('show');
+    window.location.href = 'index.html';
+  }
+
+  /* ── Social login ── */
+  function socialLogin(provider) {
+    showToast('Connecting to ' + provider + '...', '⟳');
+    setTimeout(() => {
+      showSuccess('Welcome to Craftg!', 'You\'re now signed in with ' + provider + '. Happy Shopping! 🛍️');
+    }, 1200);
+  }
+
+  /* ── Login form submit ── */
+  function submitLogin(e) {
+    e.preventDefault();
+    let ok = true;
+
+    const em = document.getElementById('loginEmail').value.trim();
+    if (!em) { setMsg('loginEmailMsg','Email is required'); setInputState('loginEmail',false); ok=false; }
+    else if (!isValidEmail(em)) { setMsg('loginEmailMsg','Enter a valid email'); setInputState('loginEmail',false); ok=false; }
+    else { setMsg('loginEmailMsg','',true); setInputState('loginEmail',true); }
+
+    const pw = document.getElementById('loginPassword').value;
+    if (!pw) { setMsg('loginPasswordMsg','Password is required'); setInputState('loginPassword',false); ok=false; }
+    else if (pw.length < 6) { setMsg('loginPasswordMsg','Min 6 characters'); setInputState('loginPassword',false); ok=false; }
+    else { setMsg('loginPasswordMsg','',true); setInputState('loginPassword',true); }
+
+    if (!ok) return;
+
+    const btn = document.getElementById('loginSubmit');
+    const loader = document.getElementById('loginLoader');
+    btn.disabled = true;
+    btn.querySelector('.btn-text').textContent = 'Signing in...';
+    loader.classList.remove('hidden');
+
+    // Updated fetch URL target to hit port 5050 matching your active server configuration
+    fetch('http://127.0.0.1:5050/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: em, password: pw })
+    })
+    .then(res => res.json())
+    .then(data => {
+      btn.disabled = false;
+      btn.querySelector('.btn-text').textContent = 'Sign In';
+      loader.classList.add('hidden');
+
+      if (data.success) {
+        localStorage.setItem('bloomeras_token', data.token);
+        localStorage.setItem('bloomeras_user', JSON.stringify(data.user));
+        showSuccess('Welcome Back!', 'You\'ve successfully signed in. Happy Shopping! 🛍️');
+      } else {
+        showToast(data.error || 'Invalid credentials.', '❌');
+      }
+    })
+    .catch(err => {
+      btn.disabled = false;
+      btn.querySelector('.btn-text').textContent = 'Sign In';
+      loader.classList.add('hidden');
+      showToast('Cannot connect to backend server.', '❌');
+    });
+  }
+
+  /* ── Signup form submit ── */
+  function submitSignup(e) {
+    e.preventDefault();
+    if (!validateStep3()) return;
+
+    const btn = document.getElementById('signupSubmit');
+    const loader = document.getElementById('signupLoader');
+    btn.disabled = true;
+    btn.querySelector('.btn-text').textContent = 'Creating account...';
+    loader.classList.remove('hidden');
+
+    // Capture structured user data
+    const userData = {
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName: document.getElementById('lastName').value.trim(),
+        displayName: document.getElementById('displayName').value.trim(),
+        email: document.getElementById('signupEmail').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        city: document.getElementById('city').value.trim(),
+        pincode: document.getElementById('pincode').value.trim(),
+        state: document.getElementById('state').value,
+        password: document.getElementById('signupPassword').value
+    };
+
+    // Updated fetch URL target to hit port 5050 matching your active server configuration
+    fetch('http://127.0.0.1:5050/api/auth/signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(userData)
+    })
+    .then(res => res.json())
+    .then(data => {
+      btn.disabled = false;
+      btn.querySelector('.btn-text').textContent = 'Create My Account';
+      loader.classList.add('hidden');
+
+      if (data.success) {
+        localStorage.setItem('bloomeras_user', JSON.stringify({
+          firstName: userData.firstName,
+          displayName: userData.displayName
+        }));
+        
+        showSuccess(
+          'Welcome, ' + userData.firstName + '! 🎉', 
+          'Your Craftg account is ready. Discover curated handmade arts, jewellery and more. Happy Shopping! 🛍️'
+        );
+      } else {
+        showToast(data.error || 'Registration failed.', '❌');
+      }
+    })
+    .catch(err => {
+      btn.disabled = false;
+      btn.querySelector('.btn-text').textContent = 'Create My Account';
+      loader.classList.add('hidden');
+      showToast('Cannot connect to backend server.', '❌');
+    });
+  }
+
+</script>
+</body>
+</html>
